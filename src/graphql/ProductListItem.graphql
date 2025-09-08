@@ -1,0 +1,40 @@
+fragment ProductListItem on Product {
+	id
+	name
+	slug
+	pricing {
+		priceRange {
+			start {
+				gross {
+					amount
+					currency
+				}
+			}
+			stop {
+				gross {
+					amount
+					currency
+				}
+			}
+		}
+	}
+	variants {
+		id
+		name
+		pricing {
+			price {
+				gross {
+					amount
+				}
+			}
+		}
+	}
+	category {
+		id
+		name
+	}
+	thumbnail(size: 1024, format: WEBP) {
+		url
+		alt
+	}
+}
